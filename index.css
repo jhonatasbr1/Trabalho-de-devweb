@@ -1,0 +1,264 @@
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+/* ======== ESTILO GERAL ======== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #000;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+header {
+  background-color: #1a1a1a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+#modo-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background-color: #ffcc00;
+  color: black;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#modo-btn:hover {
+  background-color: #ffd633;
+}
+
+nav {
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffcc00;
+}
+
+main {
+  padding: 30px 10px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 30px;
+}
+
+.carros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.carro {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  padding: 15px;
+  transition: 0.3s;
+}
+
+.carro:hover {
+  transform: scale(1.03);
+}
+
+.carro img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #ddd;
+}
+
+.carro h3 {
+  margin: 10px 0 5px;
+}
+
+.carro p {
+  color: #555;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffcc00;
+  color: black;
+}
+
+footer {
+  background-color: #1a1a1a;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 30px;
+}
+
+/* ======== MODO ESCURO ======== */
+body.dark {
+  background-color: #121212;
+  color: #f4f4f4;
+}
+
+body.dark header {
+  background-color: #000;
+}
+
+body.dark nav {
+  background-color: #222;
+}
+
+body.dark .carro {
+  background-color: #1e1e1e;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+}
+
+body.dark button {
+  background-color: lch(84.2% 85.3 87.53);
+  color: black;
+}
+
+body.dark button:hover {
+  background-color: #fff176;
+}
+
+body.dark #modo-btn {
+  background-color: #333;
+  color: #ffcc00;
+}
+
+/* ======== ESTILO DO SWITCH ======== */
+.switch {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* estilizando popup */
+
+.popup {
+  position: fixed;     
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6); 
+  display: none;        
+  justify-content: center;  
+  align-items: center;
+  z-index: 9999;        
+}
+
+.popup-caixa {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  text-align: center;
+}
+
+#fechar {
+  font-size: 28px;
+  cursor: pointer;
+  font-weight: bold;
+  float: right;
+}
+/* ======== POPUP NO MODO ESCURO ======== */
+body.dark .popup {
+  background: rgba(0,0,0,0.8); /* fundo mais escuro */
+}
+
+body.dark .popup-caixa {
+  background: #1e1e1e;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+body.dark .popup-caixa input {
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+body.dark .popup-caixa button {
+  background: #ffcc00;
+  color: black;
+}
+
+body.dark #fechar {
+  color: white;
+}
+
